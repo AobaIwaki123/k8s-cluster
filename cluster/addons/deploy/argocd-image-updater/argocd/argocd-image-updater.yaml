@@ -21,7 +21,9 @@ spec:
               api_url: https://ghcr.io
               prefix: ghcr.io
               ping: yes
-              credentials: secret:argocd/ghcr-secret#creds
+              # Public GHCR packages use anonymous pull tokens; attaching a global
+              # PAT secret fails all registries with HTTP 403 denied once it expires.
+              # Private packages should set pull-secret per Application annotation.
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
